@@ -83,7 +83,7 @@ object M3uParser {
         val comma = value.indexOf(',')
         if (comma < 0) {
             warnings += "Line $lineNumber: EXTINF entry has no title separator."
-            return PendingItem("Untitled", null, null, null)
+            return PendingItem("Untitled", null, null, emptyMap())
         }
         val metadata = value.substring(0, comma).trim()
         val title = value.substring(comma + 1).trim().ifEmpty { "Untitled" }
